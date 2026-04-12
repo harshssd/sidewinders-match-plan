@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sidewinders Overloaded vs Shershah | Match Plan</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+        :root {
+            --bg: #0a0e17;
+            --surface: #111827;
+            --surface-2: #1a2332;
+            --border: #1e2d3d;
+            --accent: #f59e0b;
+            --accent-dim: rgba(245, 158, 11, 0.15);
+            --danger: #ef4444;
+            --danger-dim: rgba(239, 68, 68, 0.12);
+            --success: #10b981;
+            --success-dim: rgba(16, 185, 129, 0.12);
+            --info: #3b82f6;
+            --info-dim: rgba(59, 130, 246, 0.12);
+            --text: #e2e8f0;
+            --text-dim: #94a3b8;
+            --text-muted: #64748b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 3rem 1.5rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(245, 158, 11, 0.06) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(59, 130, 246, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+
+        .match-badge {
+            display: inline-block;
+            background: var(--accent-dim);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.35rem 1rem;
+            border-radius: 100px;
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.25rem;
+        }
+
+        .hero h1 .vs {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.6em;
+            vertical-align: middle;
+            margin: 0 0.3em;
+        }
+
+        .hero h1 .team-us { color: var(--accent); }
+        .hero h1 .team-them { color: var(--text-dim); }
+
+        .match-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .match-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .match-meta-item svg { width: 16px; height: 16px; opacity: 0.6; }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 0.25rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .nav-tab {
+            padding: 0.75rem 1.25rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            transition: all 0.2s;
+            background: none;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+            font-family: inherit;
+        }
+
+        .nav-tab:hover { color: var(--text-dim); }
+        .nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .section { margin-bottom: 2.5rem; }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title .icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-title { font-size: 1rem; font-weight: 700; }
+
+        .threat-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.6rem;
+            border-radius: 100px;
+        }
+
+        .threat-high { background: var(--danger-dim); color: var(--danger); border: 1px solid rgba(239,68,68,0.2); }
+        .threat-medium { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(245,158,11,0.2); }
+        .threat-low { background: var(--success-dim); color: var(--success); border: 1px solid rgba(16,185,129,0.2); }
+
+        .player-role {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .stat-item {
+            background: var(--surface-2);
+            border-radius: 6px;
+            padding: 0.5rem 0.75rem;
+        }
+
+        .stat-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .plan-note {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            border-left: 3px solid var(--accent);
+            padding-left: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        th {
+            text-align: left;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 0.6rem 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 0.6rem 0.75rem;
+            border-bottom: 1px solid rgba(30, 45, 61, 0.5);
+            color: var(--text-dim);
+        }
+
+        tr:last-child td { border-bottom: none; }
+
+        td:first-child { color: var(--text); font-weight: 500; }
+
+        .highlight-row td { background: var(--accent-dim); }
+
+        .phase-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin-bottom: 0.75rem;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1rem;
+            align-items: start;
+        }
+
+        .phase-overs {
+            background: var(--surface-2);
+            border-radius: 8px;
+            padding: 0.5rem 0.75rem;
+            text-align: center;
+            min-width: 80px;
+        }
+
+        .phase-overs .label {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .phase-overs .value {
+            font-size: 1.1rem;
+            font-weight: 800;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent);
+        }
+
+        .phase-body h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.35rem; }
+        .phase-body p { font-size: 0.85rem; color: var(--text-dim); }
+
+        .key-card {
+            background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+            border: 1px solid var(--accent);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 0.75rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .key-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+        }
+
+        .key-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--accent);
+            opacity: 0.3;
+            font-family: 'JetBrains Mono', monospace;
+            position: absolute;
+            top: 0.5rem;
+            right: 1rem;
+        }
+
+        .key-card h4 { font-weight: 700; margin-bottom: 0.25rem; }
+        .key-card p { font-size: 0.85rem; color: var(--text-dim); }
+
+        .season-record {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(30,45,61,0.5);
+        }
+
+        .season-record:last-child { border-bottom: none; }
+
+        .season-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            min-width: 110px;
+            color: var(--text-dim);
+        }
+
+        .record-bar {
+            flex: 1;
+            display: flex;
+            gap: 2px;
+            height: 24px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .record-bar .win {
+            background: var(--success);
+            flex-grow: var(--wins);
+        }
+
+        .record-bar .loss {
+            background: var(--danger);
+            opacity: 0.7;
+            flex-grow: var(--losses);
+        }
+
+        .record-text {
+            font-size: 0.8rem;
+            font-family: 'JetBrains Mono', monospace;
+            min-width: 50px;
+            text-align: right;
+            color: var(--text-muted);
+        }
+
+        .intel-box {
+            background: var(--info-dim);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .intel-box h4 {
+            color: var(--info);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .intel-box ul { list-style: none; }
+        .intel-box li {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            padding: 0.25rem 0;
+        }
+        .intel-box li::before {
+            content: '\25B8';
+            color: var(--info);
+            margin-right: 0.5rem;
+        }
+
+        .weakness-list { list-style: none; }
+        .weakness-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(30,45,61,0.3);
+            font-size: 0.88rem;
+            color: var(--text-dim);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+        .weakness-list li:last-child { border-bottom: none; }
+        .weakness-list .bullet {
+            color: var(--danger);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .bowling-slot {
+            display: grid;
+            grid-template-columns: 160px 60px 1fr;
+            gap: 0.75rem;
+            align-items: center;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(30,45,61,0.4);
+        }
+
+        .bowling-slot:last-child { border-bottom: none; }
+
+        .bowling-slot .name { font-weight: 600; font-size: 0.9rem; }
+        .bowling-slot .overs {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+        .bowling-slot .role { font-size: 0.82rem; color: var(--text-muted); }
+
+        .footer {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.78rem;
+        }
+
+        @media (max-width: 640px) {
+            .phase-card { grid-template-columns: 1fr; }
+            .stat-grid { grid-template-columns: repeat(2, 1fr); }
+            .bowling-slot { grid-template-columns: 1fr; gap: 0.15rem; }
+            .match-meta { gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="hero-content">
+        <div class="match-badge">ARCL Spring 2026 &middot; Div G</div>
+        <h1>
+            <span class="team-us">Sidewinders</span>
+            <span class="vs">vs</span>
+            <span class="team-them">Shershah</span>
+        </h1>
+        <div class="match-meta">
+            <div class="match-meta-item">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                Sunday, April 12, 2026
+            </div>
+            <div class="match-meta-item">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                4:15 PM &ndash; 6:35 PM
+            </div>
+            <div class="match-meta-item">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                Ron Regis
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="nav-tabs">
+        <button class="nav-tab active" onclick="showTab('scouting')">Scouting Report</button>
+        <button class="nav-tab" onclick="showTab('gameplan')">Game Plan</button>
+        <button class="nav-tab" onclick="showTab('players')">Player Cards</button>
+        <button class="nav-tab" onclick="showTab('history')">Season History</button>
+    </div>
+
+    <!-- SCOUTING TAB -->
+    <div id="scouting" class="tab-content active">
+
+        <div class="intel-box">
+            <h4>Pre-Match Intel to Gather</h4>
+            <ul>
+                <li><strong>Is Viraj Nimbalkar playing?</strong> &mdash; Their best player (131 runs, 10 wickets last two seasons). Changes everything if present.</li>
+                <li><strong>Is Anil C playing?</strong> &mdash; Scored 123 runs in Spring 2025. Another danger man.</li>
+                <li>Shershah have won only <strong>1 of 1</strong> match this season (vs Royal Titans, chased 75 in 13.3 overs).</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Shershah Season History</div>
+            <div class="card">
+                <div class="season-record">
+                    <span class="season-label">Spring 2026</span>
+                    <div class="record-bar">
+                        <div class="win" style="--wins: 1; flex-grow: 1;"></div>
+                    </div>
+                    <span class="record-text">1W-0L</span>
+                </div>
+                <div class="season-record">
+                    <span class="season-label">Summer 2025</span>
+                    <div class="record-bar">
+                        <div class="win" style="flex-grow: 3;"></div>
+                        <div class="loss" style="flex-grow: 4;"></div>
+                    </div>
+                    <span class="record-text">3W-4L</span>
+                </div>
+                <div class="season-record">
+                    <span class="season-label">Spring 2025</span>
+                    <div class="record-bar">
+                        <div class="win" style="flex-grow: 2;"></div>
+                        <div class="loss" style="flex-grow: 5;"></div>
+                    </div>
+                    <span class="record-text">2W-5L</span>
+                </div>
+            </div>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.5rem;">Overall trend: they win roughly 30&ndash;40% of matches. Not a dominant team.</p>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Their Weaknesses to Exploit</div>
+            <div class="card">
+                <ul class="weakness-list">
+                    <li><span class="bullet">&bull;</span><strong>Thin batting lineup</strong> &mdash; Only 4 players batted last match. If top 2 fall, they collapse.</li>
+                    <li><span class="bullet">&bull;</span><strong>Zero power hitting</strong> &mdash; Only 3 fours and 0 sixes in their last chase of 75.</li>
+                    <li><span class="bullet">&bull;</span><strong>Over-reliance on Ketan Bhave</strong> &mdash; He scored 60% of their actual runs (35 of 59).</li>
+                    <li><span class="bullet">&bull;</span><strong>Extras problem</strong> &mdash; Surya Sundari bowled 5 wides in 4 overs. Free runs available.</li>
+                    <li><span class="bullet">&bull;</span><strong>Bowling lacks teeth</strong> &mdash; Only 3 wickets in their one match (Sandeep 2, Raj 1, rest 0).</li>
+                    <li><span class="bullet">&bull;</span><strong>Possibly missing key players</strong> &mdash; Viraj Nimbalkar &amp; Anil C didn't feature in Round 1.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Last Match Scorecard: Shershah vs Royal Titans (Mar 29)</div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Royal Titans Innings &mdash; 74/4 in 16 overs</div>
+                </div>
+                <table>
+                    <thead><tr><th>Batter</th><th>Dismissal</th><th>Runs</th><th>Balls</th></tr></thead>
+                    <tbody>
+                        <tr><td>Srinivas Dasari</td><td>Run out (Gondal)</td><td>8</td><td>12</td></tr>
+                        <tr><td>Srinand Andey</td><td>Stumped (Sawant/Raj)</td><td>8</td><td>20</td></tr>
+                        <tr><td>Pavan Eleven</td><td>Caught (Raj/Gondal)</td><td>17</td><td>29</td></tr>
+                        <tr><td>Nikhil Kommalapati</td><td>Not out</td><td>18</td><td>18</td></tr>
+                        <tr><td>Charan Pinninty</td><td>Caught (Sawant/Gondal)</td><td>0</td><td>1</td></tr>
+                        <tr><td>Shijo Joshi</td><td>Not out</td><td>12</td><td>17</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Shershah Chase &mdash; 75/2 in 13.3 overs</div>
+                </div>
+                <table>
+                    <thead><tr><th>Batter</th><th>Dismissal</th><th>Runs</th><th>Balls</th></tr></thead>
+                    <tbody>
+                        <tr class="highlight-row"><td>Ketan Bhave</td><td>Caught</td><td>35</td><td>38</td></tr>
+                        <tr><td>Yogesh Sawant</td><td>Caught</td><td>11</td><td>18</td></tr>
+                        <tr><td>Sandeep Gondal</td><td>Not out</td><td>10</td><td>22</td></tr>
+                        <tr><td>Surya Sundari</td><td>Not out</td><td>3</td><td>4</td></tr>
+                        <tr><td colspan="2" style="color: var(--text-muted);">Extras</td><td>16</td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME PLAN TAB -->
+    <div id="gameplan" class="tab-content">
+
+        <div class="section">
+            <div class="section-title">Toss Decision</div>
+            <div class="key-card">
+                <div class="key-number">!</div>
+                <h4>Win the toss? BAT FIRST.</h4>
+                <p>We scored only 54 last match. Batting first removes chase pressure and lets our batters settle. Target <strong>80+ runs</strong> &mdash; Shershah's bowling is attackable, and anything above 80 will put them under serious pressure.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Batting Plan &mdash; How We Score 80+</div>
+
+            <div class="phase-card">
+                <div class="phase-overs">
+                    <div class="label">Overs</div>
+                    <div class="value">1-4</div>
+                </div>
+                <div class="phase-body">
+                    <h4>Survive &amp; Settle</h4>
+                    <p><strong>Bowlers to face:</strong> Sandeep Gondal (econ 2.75) + Raj Kumar / Surya Sundari. These are their best overs. Don't take risks. Rotate strike. Target singles. Gondal will be tight &mdash; respect him. If Surya bowls, watch for wides (he bowled 5 last match).</p>
+                </div>
+            </div>
+
+            <div class="phase-card">
+                <div class="phase-overs">
+                    <div class="label">Overs</div>
+                    <div class="value">5-10</div>
+                </div>
+                <div class="phase-body">
+                    <h4>Accelerate &mdash; Scoring Overs</h4>
+                    <p><strong>Target bowlers:</strong> Mohit Patil (econ 5.75) and Surya Sundari (econ 5.00 + sprays wides). These are the weak links. Find boundaries here. Ketan Bhave may bowl (career econ 5.55) &mdash; attack him too.</p>
+                </div>
+            </div>
+
+            <div class="phase-card">
+                <div class="phase-overs">
+                    <div class="label">Overs</div>
+                    <div class="value">11-16</div>
+                </div>
+                <div class="phase-body">
+                    <h4>Push the Total</h4>
+                    <p><strong>Gondal may return</strong> &mdash; be watchful. Shahaji Arkile (econ 9.00, bowled only 1 over) is their weakest option &mdash; if he bowls, go after him hard. Target 8+ runs per over in this phase.</p>
+                </div>
+            </div>
+
+            <div class="card" style="border-left: 3px solid var(--accent);">
+                <div class="card-title" style="margin-bottom: 0.5rem;">Batting Order Recommendation</div>
+                <table>
+                    <thead><tr><th>#</th><th>Batter</th><th>Role</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>Nakshatra Sharma</td><td>Anchor &mdash; our best bat (17 runs + 2 wkts last match)</td></tr>
+                        <tr><td>2</td><td>Harsha (Captain)</td><td>Lead from the front &mdash; focus on seeing off Gondal early</td></tr>
+                        <tr><td>3</td><td>Dhiraj Borade</td><td>Accumulator &mdash; rotate strike, build partnerships</td></tr>
+                        <tr><td>4</td><td>Ashley Elenjickal</td><td>Counter-attack if early wickets fall</td></tr>
+                        <tr><td>5</td><td>Gautham G</td><td>Finisher &mdash; was not out last match</td></tr>
+                        <tr><td>6-8</td><td>Rahul / Nihal / Vishwas</td><td>Lower order &mdash; hang in, push the score</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="plan-note" style="margin-top: 1rem;">
+                <strong>Critical fix from last match:</strong> We scored 0 fours and 0 sixes vs Dream Vision Gladiators. We MUST find boundaries. Target Surya Sundari and Mohit Patil for hitting.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Bowling Plan &mdash; Restricting Shershah</div>
+
+            <div class="card">
+                <div class="card-title" style="margin-bottom: 1rem;">Bowling Allocation</div>
+                <div class="bowling-slot">
+                    <div class="name">Nihal Reddy Tadisina</div>
+                    <div class="overs">4 ov</div>
+                    <div class="role">Open the bowling. Econ 2.75, bowled a maiden. Strangle Ketan Bhave &amp; Yogesh Sawant.</div>
+                </div>
+                <div class="bowling-slot">
+                    <div class="name">Vishwas S. Reddy</div>
+                    <div class="overs">4 ov</div>
+                    <div class="role">Open from the other end. Econ 3.50. Bowl to Sandeep Gondal, keep it tight.</div>
+                </div>
+                <div class="bowling-slot">
+                    <div class="name">Nakshatra Sharma</div>
+                    <div class="overs">3 ov</div>
+                    <div class="role">First change / death overs. Our wicket-taker (2 wkts). Attack when batters try to accelerate.</div>
+                </div>
+                <div class="bowling-slot">
+                    <div class="name">Rahul Nishant</div>
+                    <div class="overs">2-3 ov</div>
+                    <div class="role">Middle overs change bowler. Econ 4.58. Mix up the pace.</div>
+                </div>
+            </div>
+
+            <div class="phase-card">
+                <div class="phase-overs">
+                    <div class="label">Target</div>
+                    <div class="value" style="font-size: 0.9rem;">Top 3</div>
+                </div>
+                <div class="phase-body">
+                    <h4>Wicket Priority Targets</h4>
+                    <p><strong>1. Ketan Bhave</strong> &mdash; 60% of their runs. He got caught last match. Set catching positions at cover point &amp; mid-off. If he goes early, they collapse.<br>
+                    <strong>2. Sandeep Gondal</strong> &mdash; Their other reliable bat (career avg 16). Vary lengths, don't let him settle.<br>
+                    <strong>3. Yogesh Sawant</strong> &mdash; Career avg 5. Pressure him early, he'll get himself out.</p>
+                </div>
+            </div>
+
+            <div class="plan-note">
+                After the top 3, Shershah's remaining batters average between 4 and 9. Get the top order and the match is ours.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">3 Keys to Victory</div>
+            <div class="key-card">
+                <div class="key-number">01</div>
+                <h4>Score 80+ Batting First</h4>
+                <p>Their best chase was 75. Push past 80 and their batting will crumble under pressure.</p>
+            </div>
+            <div class="key-card">
+                <div class="key-number">02</div>
+                <h4>Nihal + Vishwas: Strangle Up Front</h4>
+                <p>Bowl 8 overs for under 25 runs with the new ball. Shershah struggle to accelerate &mdash; starve them early.</p>
+            </div>
+            <div class="key-card">
+                <div class="key-number">03</div>
+                <h4>Dismiss Ketan &amp; Sandeep</h4>
+                <p>Together they account for 75%+ of Shershah's batting output. Get them and the rest average under 10.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Fielding Plan</div>
+            <div class="card">
+                <ul class="weakness-list">
+                    <li><span class="bullet">&bull;</span><strong>Catching positions for Ketan Bhave</strong> &mdash; Cover point and mid-off. He got caught last match and hits along the ground (14 career 4s vs 8 6s).</li>
+                    <li><span class="bullet">&bull;</span><strong>Pressure their running</strong> &mdash; Shershah like quick singles. Sharp fielding at mid-on/mid-off can create run-out chances.</li>
+                    <li><span class="bullet">&bull;</span><strong>Close catchers for Yogesh Sawant</strong> &mdash; Career avg 5, he'll edge one if you bowl tight.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- PLAYER CARDS TAB -->
+    <div id="players" class="tab-content">
+
+        <div class="section">
+            <div class="section-title">Danger Players</div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Sandeep Gondal</div>
+                    <span class="threat-badge threat-high">High Threat</span>
+                </div>
+                <div class="player-role">All-Rounder &middot; Right-hand bat &middot; Right-arm fast-medium</div>
+                <div class="stat-grid">
+                    <div class="stat-item"><div class="stat-label">Career Runs</div><div class="stat-value">483</div></div>
+                    <div class="stat-item"><div class="stat-label">Bat Avg</div><div class="stat-value">16</div></div>
+                    <div class="stat-item"><div class="stat-label">Strike Rate</div><div class="stat-value">69.7</div></div>
+                    <div class="stat-item"><div class="stat-label">Career Wkts</div><div class="stat-value">33</div></div>
+                    <div class="stat-item"><div class="stat-label">Bowl Avg</div><div class="stat-value">15</div></div>
+                    <div class="stat-item"><div class="stat-label">Economy</div><div class="stat-value">5.03</div></div>
+                </div>
+                <div class="plan-note">Most experienced &amp; dangerous player. Best season: Summer 2023 (100 runs + 5 wkts). Has 3 three-wicket hauls. Last match: 2/11 off 4 overs + 10 runs. Respect his bowling; don't let him settle with the bat.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Ketan Bhave</div>
+                    <span class="threat-badge threat-high">High Threat</span>
+                </div>
+                <div class="player-role">All-Rounder &middot; Right-hand bat &middot; Right-arm medium</div>
+                <div class="stat-grid">
+                    <div class="stat-item"><div class="stat-label">Career Runs</div><div class="stat-value">348</div></div>
+                    <div class="stat-item"><div class="stat-label">Bat Avg</div><div class="stat-value">11</div></div>
+                    <div class="stat-item"><div class="stat-label">Strike Rate</div><div class="stat-value">70.9</div></div>
+                    <div class="stat-item"><div class="stat-label">Career Wkts</div><div class="stat-value">20</div></div>
+                    <div class="stat-item"><div class="stat-label">Bowl Avg</div><div class="stat-value">18</div></div>
+                    <div class="stat-item"><div class="stat-label">Economy</div><div class="stat-value">5.55</div></div>
+                </div>
+                <div class="plan-note">Current form player &amp; Man of Match last game (35 off 38). Best batting: Spring 2025 (94 runs). Also bowls &mdash; 7 wkts in Summer 2024. Favors fours over sixes. Bowl tight outside off.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Viraj Nimbalkar</div>
+                    <span class="threat-badge threat-high">High Threat (if playing)</span>
+                </div>
+                <div class="player-role">All-Rounder &middot; Did NOT play Round 1</div>
+                <div class="stat-grid">
+                    <div class="stat-item"><div class="stat-label">Spr 2025 Runs</div><div class="stat-value">80</div></div>
+                    <div class="stat-item"><div class="stat-label">Sum 2025 Runs</div><div class="stat-value">131</div></div>
+                    <div class="stat-item"><div class="stat-label">Best SR</div><div class="stat-value">111.0</div></div>
+                    <div class="stat-item"><div class="stat-label">Spr 2025 Wkts</div><div class="stat-value">10</div></div>
+                    <div class="stat-item"><div class="stat-label">Sum 2025 Wkts</div><div class="stat-value">6</div></div>
+                    <div class="stat-item"><div class="stat-label">Bowl Econ</div><div class="stat-value">~6.0</div></div>
+                </div>
+                <div class="plan-note">Their absolute best player. 211 runs + 16 wickets across last 2 seasons. If he plays, he's target #1. Genuine match-winner &mdash; plan changes significantly if he's in the XI.</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Solid Contributors</div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Raj Kumar</div>
+                    <span class="threat-badge threat-medium">Medium Threat</span>
+                </div>
+                <div class="player-role">Top-Order Bat &middot; Right-hand bat &middot; Right-arm medium</div>
+                <div class="stat-grid">
+                    <div class="stat-item"><div class="stat-label">Career Runs</div><div class="stat-value">426</div></div>
+                    <div class="stat-item"><div class="stat-label">Strike Rate</div><div class="stat-value">90.1</div></div>
+                    <div class="stat-item"><div class="stat-label">Career 6s</div><div class="stat-value">11</div></div>
+                    <div class="stat-item"><div class="stat-label">Career Wkts</div><div class="stat-value">7</div></div>
+                </div>
+                <div class="plan-note">Aggressive slogger (SR 90, 11 career sixes) but low average (9). Gets out trying to hit. Bowl slightly short, let him mistime. Spring 2025 was his best (64 runs, 2 sixes). Part-time bowling was tight last match (econ 3.33).</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Mohit Patil</div>
+                    <span class="threat-badge threat-medium">Medium Threat</span>
+                </div>
+                <div class="player-role">Bowler &middot; Right-arm fast-medium</div>
+                <div class="stat-grid">
+                    <div class="stat-item"><div class="stat-label">Career Wkts</div><div class="stat-value">24</div></div>
+                    <div class="stat-item"><div class="stat-label">Bowl Avg</div><div class="stat-value">19</div></div>
+                    <div class="stat-item"><div class="stat-label">Economy</div><div class="stat-value">5.17</div></div>
+                    <div class="stat-item"><div class="stat-label">Best Season</div><div class="stat-value">7 wkts</div></div>
+                </div>
+                <div class="plan-note">Their main wicket-taker historically. Best: Summer 2023 (7 wkts), Spring 2025 (7 wkts). Had a bad last match (0/23 off 4). Can take wickets in bunches &mdash; play him carefully.</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Weaker Players</div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Yogesh Sawant</div>
+                    <span class="threat-badge threat-low">Low Threat</span>
+                </div>
+                <div class="player-role">Wicketkeeper &middot; Long career since 2015</div>
+                <div class="stat-grid">
+                    <div class="stat-item"><div class="stat-label">Career Runs</div><div class="stat-value">285</div></div>
+                    <div class="stat-item"><div class="stat-label">Bat Avg</div><div class="stat-value">5</div></div>
+                    <div class="stat-item"><div class="stat-label">Strike Rate</div><div class="stat-value">66.6</div></div>
+                    <div class="stat-item"><div class="stat-label">Seasons</div><div class="stat-value">16</div></div>
+                </div>
+                <div class="plan-note">Career average of 5 &mdash; extremely weak batter despite long experience. Best season was Spring 2022 (101 runs) but nothing close since. Doesn't bowl anymore. Pressure him early.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Shahaji M Arkile</div>
+                    <span class="threat-badge threat-low">Low Threat</span>
+                </div>
+                <div class="player-role">Top-Order Bat &middot; Right-hand bat &middot; No regular bowling style</div>
+                <div class="stat-grid">
+                    <div class="stat-item"><div class="stat-label">Career Runs</div><div class="stat-value">126</div></div>
+                    <div class="stat-item"><div class="stat-label">Bat Avg</div><div class="stat-value">4</div></div>
+                    <div class="stat-item"><div class="stat-label">Career Wkts</div><div class="stat-value">9</div></div>
+                    <div class="stat-item"><div class="stat-label">Bowl Econ</div><div class="stat-value">6.67</div></div>
+                </div>
+                <div class="plan-note">Very weak bat (avg 4, SR 52, 0 career sixes). But surprised with 5 wkts in Spring 2025 bowling. Expendable batter &mdash; attack. Watch his bowling if he gets overs.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Surya Sundari</div>
+                    <span class="threat-badge threat-low">Low Threat</span>
+                </div>
+                <div class="player-role">All-Rounder &middot; Right-hand bat &middot; Right-arm fast &middot; Joined Summer 2025</div>
+                <div class="stat-grid">
+                    <div class="stat-item"><div class="stat-label">Career Runs</div><div class="stat-value">27</div></div>
+                    <div class="stat-item"><div class="stat-label">Career Wkts</div><div class="stat-value">5</div></div>
+                    <div class="stat-item"><div class="stat-label">Economy</div><div class="stat-value">5.09</div></div>
+                    <div class="stat-item"><div class="stat-label">Wides Last Match</div><div class="stat-value">5</div></div>
+                </div>
+                <div class="plan-note">New player, inconsistent. Took 5 wkts in Summer 2025 but sprayed 5 wides last match (0/20 off 4). Has pace but lacks control. Be patient &mdash; free runs will come from extras.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HISTORY TAB -->
+    <div id="history" class="tab-content">
+
+        <div class="section">
+            <div class="section-title">Shershah &mdash; Spring 2025 (2W-5L)</div>
+            <div class="card">
+                <table>
+                    <thead><tr><th>Opponent</th><th>Date</th><th>Result</th><th>Points</th></tr></thead>
+                    <tbody>
+                        <tr><td>Thunderbirds</td><td>3/16/2025</td><td style="color: var(--danger);">Lost</td><td>5</td></tr>
+                        <tr><td>BRCL Greens</td><td>4/5/2025</td><td style="color: var(--danger);">Lost</td><td>5</td></tr>
+                        <tr><td>Lovelies</td><td>4/13/2025</td><td style="color: var(--success);">Won</td><td>27</td></tr>
+                        <tr><td>Royal Challengers Bellevue</td><td>4/27/2025</td><td style="color: var(--success);">Won</td><td>27</td></tr>
+                        <tr><td>Half Pints</td><td>5/11/2025</td><td style="color: var(--danger);">Lost</td><td>9</td></tr>
+                        <tr><td>Snoqualmie Wolves Arctic</td><td>6/1/2025</td><td style="color: var(--danger);">Lost</td><td>2</td></tr>
+                        <tr><td>Orcas</td><td>6/15/2025</td><td style="color: var(--danger);">Lost</td><td>10</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card">
+                <div class="card-title" style="margin-bottom: 0.5rem;">Top Performers</div>
+                <table>
+                    <thead><tr><th>Player</th><th>Runs</th><th>SR</th><th>Wkts</th><th>Econ</th></tr></thead>
+                    <tbody>
+                        <tr><td>Anil C</td><td>123</td><td>103.4</td><td>&mdash;</td><td>&mdash;</td></tr>
+                        <tr class="highlight-row"><td>Ketan Bhave</td><td>94</td><td>72.9</td><td>&mdash;</td><td>&mdash;</td></tr>
+                        <tr><td>Viraj Nimbalkar</td><td>80</td><td>92.0</td><td>10</td><td>6.13</td></tr>
+                        <tr><td>Raj Kumar</td><td>64</td><td>85.3</td><td>&mdash;</td><td>&mdash;</td></tr>
+                        <tr><td>Mohit Patil</td><td>17</td><td>&mdash;</td><td>7</td><td>5.63</td></tr>
+                        <tr><td>Shahaji M Arkile</td><td>15</td><td>&mdash;</td><td>5</td><td>6.46</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Shershah &mdash; Summer 2025 (3W-4L)</div>
+            <div class="card">
+                <table>
+                    <thead><tr><th>Opponent</th><th>Date</th><th>Result</th><th>Points</th></tr></thead>
+                    <tbody>
+                        <tr><td>Deccan Chargers</td><td>7/20/2025</td><td style="color: var(--danger);">Lost</td><td>3</td></tr>
+                        <tr><td>Royal Titans</td><td>7/27/2025</td><td style="color: var(--danger);">Lost</td><td>10</td></tr>
+                        <tr><td>Rising Stars</td><td>8/10/2025</td><td style="color: var(--success);">Won</td><td>21</td></tr>
+                        <tr><td>Thunderbirds</td><td>8/23/2025</td><td style="color: var(--success);">Won</td><td>27</td></tr>
+                        <tr><td>Cheetahs</td><td>9/13/2025</td><td style="color: var(--danger);">Lost</td><td>5</td></tr>
+                        <tr><td>PNW Panthers</td><td>10/11/2025</td><td style="color: var(--danger);">Lost</td><td>1</td></tr>
+                        <tr><td>Stallions CC</td><td>10/26/2025</td><td style="color: var(--danger);">Lost</td><td>1</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card">
+                <div class="card-title" style="margin-bottom: 0.5rem;">Top Performers</div>
+                <table>
+                    <thead><tr><th>Player</th><th>Runs</th><th>SR</th><th>Wkts</th><th>Econ</th></tr></thead>
+                    <tbody>
+                        <tr><td>Viraj Nimbalkar</td><td>131</td><td>111.0</td><td>6</td><td>5.71</td></tr>
+                        <tr class="highlight-row"><td>Sandeep Gondal</td><td>90</td><td>84.9</td><td>1</td><td>&mdash;</td></tr>
+                        <tr><td>Ketan Bhave</td><td>27</td><td>43.6</td><td>1</td><td>&mdash;</td></tr>
+                        <tr><td>Yogesh Sawant</td><td>26</td><td>52.0</td><td>&mdash;</td><td>&mdash;</td></tr>
+                        <tr><td>Surya Sundari</td><td>24</td><td>68.6</td><td>5</td><td>5.12</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Shershah &mdash; Spring 2026 Current (1W-0L)</div>
+            <div class="card">
+                <table>
+                    <thead><tr><th>Opponent</th><th>Date</th><th>Result</th></tr></thead>
+                    <tbody>
+                        <tr><td>Royal Titans</td><td>3/29/2026</td><td style="color: var(--success);">Won (chased 75/2 in 13.3 ov)</td></tr>
+                        <tr><td style="font-weight: 700; color: var(--accent);">Sidewinders Overloaded</td><td>4/12/2026</td><td style="color: var(--accent);">TOMORROW</td></tr>
+                        <tr><td>Dream Vision Gladiators</td><td>5/2/2026</td><td style="color: var(--text-muted);">Upcoming</td></tr>
+                        <tr><td>Thunderbirds</td><td>5/10/2026</td><td style="color: var(--text-muted);">Upcoming</td></tr>
+                        <tr><td>Ben Chokes</td><td>5/31/2026</td><td style="color: var(--text-muted);">Upcoming</td></tr>
+                        <tr><td>Whiskey Warriors</td><td>6/13/2026</td><td style="color: var(--text-muted);">Upcoming</td></tr>
+                        <tr><td>Gamechangers</td><td>6/21/2026</td><td style="color: var(--text-muted);">Upcoming</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">
+    Sidewinders Overloaded &middot; Match Plan prepared April 11, 2026 &middot; Data sourced from ARCL
+</div>
+
+<script>
+    function showTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        event.target.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
